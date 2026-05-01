@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Manager</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      width: 70%;
+      padding: 30px;
+    }
+
+    .output {
+      width: 30%;
+      background: #0d1117;
+      color: #00ff90;
+      padding: 15px;
+      font-family: monospace;
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    input, select {
+      padding: 10px;
+      margin: 5px 5px 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 180px;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .token-box {
+      width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1> Task Manager - Ethara.AI</h1>
+
+ <!-- Authentication -->
+  <div class="card">
+    <h2>Authentication</h2>
+
+    <div class="row">
+      <input id="name" placeholder="Name">
+      <input id="email" placeholder="Email">
+      <input id="password" placeholder="Password">
+
+      <select id="role">
+        <option>ADMIN</option>
+        <option>MEMBER</option>
+      </select>
+
+      <button onclick="signup()">Signup</button>
+    </div>
+
+    <div class="row">
+      <input id="loginEmail" placeholder="Email">
+      <input id="loginPassword" placeholder="Password">
+      <button onclick="login()">Login</button>
+    </div>
+
+    <input id="token" class="token-box" placeholder="Token will appear here">
+  </div>
+
+<!-- project baabu -->
+  <div class="card">
+    <h2>Projects</h2>
+
+    <div class="row">
+      <input id="projectName" placeholder="Project Name">
+      <button onclick="createProject()">Create Project</button>
+    </div>
+
+    <div class="row">
+      <input id="userId" placeholder="User ID">
+      <input id="projectId" placeholder="Project ID">
+      <button onclick="addMember()">Add Member</button>
+    </div>
+  </div>
+
+ <!-- kaam dhande -->
+  <div class="card">
+    <h2>Tasks</h2>
+
+    <div class="row">
+      <input id="title" placeholder="Title">
+      <input id="desc" placeholder="Description">
+      <input id="due" placeholder="Due Date YYYY-MM-DD">
+
+      <select id="priority">
+        <option>LOW</option>
+        <option>MEDIUM</option>
+        <option>HIGH</option>
+      </select>
+
+      <input id="assign" placeholder="Assign To User ID">
+      <input id="taskProjectId" placeholder="Project ID">
+
+      <button onclick="createTask()">Create Task</button>
+    </div>
+
+    <div class="row">
+      <input id="taskId" placeholder="Task ID">
+
+      <select id="status">
+        <option>TODO</option>
+        <option>IN_PROGRESS</option>
+        <option>DONE</option>
+      </select>
+
+      <button onclick="updateTask()">Update Task</button>
+      <button onclick="getMyTasks()">View My Tasks</button>
+    </div>
+  </div>
+
+ <!-- dashb -->
+  <div class="card">
+    <h2>Dashboard</h2>
+    <button onclick="dashboard()">Load Dashboard</button>
+  </div>
+
+</div>
+
+<!-- result box -->
+<div class="output">
+  <h3>Output</h3>
+  <pre id="output"></pre>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
